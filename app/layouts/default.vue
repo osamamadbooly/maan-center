@@ -265,7 +265,7 @@ const drawerT = computed(() => isArabic.value
     <template #left>
       <NuxtLink
         :to="isArabic ? '/ar' : '/'"
-        :aria-label="isArabic ? 'مركز معاً للتربية الخاصة - الرئيسية' : 'Maan Special Education Center home'"
+        :aria-label="isArabic ? 'مركز معاً للتربية الخاصة - الرئيسية' : 'Maan Center for Special Education home'"
         class="focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-lg"
         style="--tw-ring-color: var(--maan-autism);"
       >
@@ -501,7 +501,7 @@ const drawerT = computed(() => isArabic.value
             >
               {{ isArabic
                 ? 'مركز معاً للتربية الخاصة — تقييم وخطط تعليمية فردية وجلسات علاجية للأطفال ذوي اضطراب طيف التوحد ومتلازمة داون وصعوبات التعلم.'
-                : 'Maan Special Education Center — assessment, individualized plans, and therapy for children with autism spectrum disorder, Down syndrome, and learning difficulties.' }}
+                : 'Maan Center for Special Education — assessment, individualized plans, and therapy for children with autism spectrum disorder, Down syndrome, and learning difficulties.' }}
             </p>
             <ul class="mt-4 flex flex-wrap gap-1">
               <li
@@ -720,10 +720,9 @@ const drawerT = computed(() => isArabic.value
               style="color: var(--maan-ink-muted);"
             >
               {{ isArabic
-                ? 'الترخيص والاعتمادات الرسمية ستُعرض هنا فور توفرها.'
-                : 'License and official accreditations will be displayed here once provided.' }}
+                ? 'مركز مرخّص من وزارة التنمية الاجتماعية — مملكة البحرين. رقم القيد: 2 م ت خ / 2019، بموجب القرار رقم (10) لسنة 2019 المنشور في الجريدة الرسمية.'
+                : 'Licensed by the Ministry of Social Development, Kingdom of Bahrain. Registration No. 2 م ت خ / 2019, under Resolution No. (10) of 2019, published in the Official Gazette.' }}
             </p>
-          <!-- TODO_IMPLEMENTATION_REFERENCES: licenses & accreditations. -->
           </div>
         </div>
       </UContainer>
@@ -735,7 +734,7 @@ const drawerT = computed(() => isArabic.value
           class="text-sm"
           style="color: var(--maan-ink-muted);"
         >
-          © {{ new Date().getFullYear() }} {{ isArabic ? 'مركز معاً للتربية الخاصة' : 'Maan Special Education Center' }}
+          © {{ new Date().getFullYear() }} {{ isArabic ? 'مركز معاً للتربية الخاصة' : 'Maan Center for Special Education' }}
         </p>
         <span
           class="hidden sm:inline text-xs opacity-50"
