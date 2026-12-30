@@ -49,6 +49,11 @@ const resolvedSeo = useMaanSeo({
 const articleLanguage = maanArticleLanguage(post.value.title)
 const byDirector = isMaanDirectorArticle(post.value)
 
+const arabicOnlyPath = maanArabicOnlyPath(post.value.slug, post.value.title)
+useState<{ route: string, path: string } | null>('maan-arabic-only-article').value = arabicOnlyPath
+  ? { route: route.path, path: arabicOnlyPath }
+  : null
+
 useSchemaOrg([
   defineArticle({
     headline: resolvedSeo.title,
