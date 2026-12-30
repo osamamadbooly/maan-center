@@ -231,6 +231,12 @@ const developedByLabel = computed(() => isArabic.value ? 'صمم بواسطة' :
 // Drawer copy. UHeader auto-renders its own hamburger + slideover below the
 // `menu` breakpoint and exposes its content via the #body slot — no separate
 // state to manage.
+// Official center accounts, linked directly from every page's footer.
+// WhatsApp is excluded because it already has its own buttons in the layout.
+const FOOTER_SOCIAL_ICONS = ['instagram', 'facebook', 'x', 'linkedin', 'pinterest'].map(n => `i-simple-icons-${n}`)
+const socialLinks = (useMaanSocialLinks().find(group => group.id === 'maan')?.links ?? [])
+  .filter(link => FOOTER_SOCIAL_ICONS.includes(link.icon))
+
 const drawerT = computed(() => isArabic.value
   ? { menu: 'القائمة' }
   : { menu: 'Menu' })
@@ -497,6 +503,26 @@ const drawerT = computed(() => isArabic.value
                 ? 'مركز معاً للتربية الخاصة — تقييم وخطط تعليمية فردية وجلسات علاجية للأطفال ذوي اضطراب طيف التوحد ومتلازمة داون وصعوبات التعلم.'
                 : 'Maan Special Education Center — assessment, individualized plans, and therapy for children with autism spectrum disorder, Down syndrome, and learning difficulties.' }}
             </p>
+            <ul class="mt-4 flex flex-wrap gap-1">
+              <li
+                v-for="link in socialLinks"
+                :key="link.href"
+              >
+                <a
+                  :href="link.href"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  class="maan-tap-target inline-flex items-center justify-center p-2 transition hover:opacity-70"
+                  style="color: var(--maan-ink-muted);"
+                  :aria-label="isArabic ? link.label.ar : link.label.en"
+                >
+                  <UIcon
+                    :name="link.icon"
+                    class="size-5"
+                  />
+                </a>
+              </li>
+            </ul>
           </div>
 
           <div>
