@@ -112,9 +112,9 @@ useHead(() => ({
 })
 
 useSeoMeta({
-  titleTemplate: title => title && title !== 'Maan Special Education Center' && title !== 'مركز معا للتعليم الخاص'
-    ? `${title} | ${isArabic.value ? 'مركز معا للتعليم الخاص' : 'Maan Special Education Center'}`
-    : isArabic.value ? 'مركز معا للتعليم الخاص' : 'Maan Special Education Center',
+  titleTemplate: title => title && title !== 'Maan Special Education Center' && title !== 'مركز معا للتربية الخاصة'
+    ? `${title} | ${isArabic.value ? 'مركز معا للتربية الخاصة' : 'Maan Special Education Center'}`
+    : isArabic.value ? 'مركز معا للتربية الخاصة' : 'Maan Special Education Center',
   description: () => isArabic.value
     ? 'خطط تعليمية وعلاجية ودعم أسري للأطفال ذوي الاحتياجات التعليمية المتنوعة.'
     : 'Individualized education, therapy, and family support for children with diverse learning needs.',
@@ -125,8 +125,7 @@ useSeoMeta({
 })
 
 // LocalBusiness schema. Working hours + map link confirmed by the client and
-// emitted as structured data. Exact street address, geo coordinates, and
-// social profile URLs are still pending (see TODO_IMPLEMENTATION_REFERENCES.md).
+// emitted as structured data. Geo coordinates are still pending (see TODO_IMPLEMENTATION_REFERENCES.md).
 // Schedule (Bahrain time):
 //   Sun–Thu: 08:00–12:00 and 16:00–20:00
 //   Fri: closed
@@ -143,9 +142,10 @@ useSchemaOrg([
     hasMap: 'https://maps.app.goo.gl/GNB7VK94az3Wcrrq8',
     address: {
       '@type': 'PostalAddress',
-      'addressCountry': 'BH',
-      'addressRegion': 'Kingdom of Bahrain'
-      // TODO_IMPLEMENTATION_REFERENCES: streetAddress, postalCode, addressLocality.
+      'streetAddress': 'Villa 1080, Road 5522, Block 255',
+      'addressLocality': 'Qalali',
+      'addressRegion': 'Muharraq Governorate',
+      'addressCountry': 'BH'
     },
     openingHoursSpecification: [
       {
