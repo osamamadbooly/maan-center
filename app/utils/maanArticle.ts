@@ -10,6 +10,12 @@ const DIRECTOR_BYLINE_RE = new RegExp(String.raw`(?:[إا]عداد|بقلم|كت
 export const maanArticleLanguage = (title: string): 'ar' | 'en' =>
   /[\u0600-\u06FF]/.test(title) ? 'ar' : 'en'
 
+// Arabic posts have one public address, `/ar/blog/<slug>` (the English route
+// renders the same row). Returns null for posts in a real EN/AR pair
+// (`<slug>` + `ar-<slug>`) and for English posts.
+export const maanArabicOnlyPath = (slug: string, title: string): string | null =>
+  !slug.startsWith('ar-') && maanArticleLanguage(title) === 'ar' ? `/ar/blog/${slug}` : null
+
 // Credit Dr. Osama only on articles that carry his name in the headline or
 // summary, or a byline in the body. The rest stay attributed to the center.
 export const isMaanDirectorArticle = (post: Pick<MaanPost, 'title' | 'description' | 'content' | 'seo'>): boolean => {
@@ -32,6 +38,6 @@ export const maanArticleAuthor = (byDirector: boolean, language: 'ar' | 'en') =>
     }
   : {
       '@type': 'Organization' as const,
-      'name': language === 'ar' ? 'مركز معاً للتربية الخاصة' : 'Maan Special Education Center',
+      'name': language === 'ar' ? 'مركز معاً للتربية الخاصة' : 'Maan Center for Special Education',
       'url': 'https://maan.center'
     }
