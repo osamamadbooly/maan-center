@@ -143,6 +143,6 @@ export default defineNuxtConfig({
 
   sitemap: {
     sources: ['/api/__sitemap__/urls'],
-    exclude: ['/design-demos/**']
+    exclude: ['/design-demos/**', '/dashboard', '/dashboard/**', '/ar/dashboard', '/ar/dashboard/**']
   }
 })
